@@ -45,8 +45,6 @@ String UID_PARKING  = "04 5A 45 12 AA 15 90";
 /* ================= [ CONFIGURATION ] ================= */
 #define TURN_DURATION 900
 #define OBSTACLE_DISTANCE 30
-// ถ้าอยากให้รถช้าลง เปลี่ยน 255 เป็นเลขน้อยลง (เช่น 150)
-// แต่ถ้า 255 เวิร์คแล้ว ใช้ 255 ไปเลยครับ (DigitalWrite = 255)
 #define SPEED_MAX 180
 
 /* ================= [ VARIABLES ] ================= */
@@ -93,7 +91,7 @@ void setup() {
   timer.setInterval(100L, checkRFID);
   timer.setInterval(150L, checkUltrasonic);
 
-  // --- [FIXED] เพิ่มบรรทัดนี้เพื่อให้ V11 ทำงานครับ ---
+  // --- [FIXED] เพิ่มบรรทัดนี้เพื่อให้ V11 ทำงาน ---
   timer.setInterval(500L, updateSensorDebug);
 
   // Sync ค่าเริ่มต้น
@@ -269,7 +267,7 @@ void checkUltrasonic() {
 }
 
 /* ================= [ MOTOR CONTROL ] ================= */
-// ใช้ digitalWrite ตามโค้ดเดิมของคุณ (วิ่งเต็มกำลัง)
+// ใช้ digitalWrite ตามโค้ดเดิม (วิ่งเต็มกำลัง)
 void moveForward() {
   digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);
   digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);
@@ -326,7 +324,7 @@ BLYNK_WRITE(V3) {
 BLYNK_WRITE(V1) { joyX = param.asInt(); }
 BLYNK_WRITE(V2) { joyY = param.asInt(); }
 
-// Manual Control แบบเดิมของคุณ (Center = 128)
+// Manual Control แบบเดิม (Center = 128)
 void runManualControl() {
   bool isForward = (joyY > 200);
   bool isBackward = (joyY < 50);
@@ -355,7 +353,7 @@ BLYNK_WRITE(V7) {
     stopCar();      // หยุดรถทันทีเพื่อความปลอดภัย
     
     Blynk.virtualWrite(V4, "Vehicle: OFFLINE (Standby) ⚫");
-    Blynk.virtualWrite(V0, 2); // อัปเดตปุ่มโหมดในแอปให้เป็น Manual ด้วย
+    Blynk.virtualWrite(V0, 2);
     Serial.println("Vehicle Status: OFF");
   }
 }
