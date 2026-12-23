@@ -4,6 +4,12 @@ A small-scale prototype of a smart IoT wheelchair for moving patients inside a h
 
 The prototype is a small robot car standing in for a real wheelchair, built to demonstrate the idea on a budget of about 500 THB.
 
+![WheelCARE prototype](images/prototype.jpg)
+
+| Following the line to a destination | Control app (Blynk) |
+|---|---|
+| <img src="images/line-following.jpg" width="480" alt="Prototype on the line track"> | <img src="images/blynk-app.jpg" width="220" alt="Blynk app screen"> |
+
 ## What it does
 
 - **Auto mode:** follows a line on the floor using two IR sensors
